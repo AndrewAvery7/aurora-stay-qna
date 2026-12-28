@@ -1,0 +1,9 @@
+{
+  "embed_model": "HarishMaths/Hotel-Policy-Embedding",
+  "max_seq_length": 512,
+  "k": 5,
+  "model_name": "gpt-4o-mini",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 512
+}
