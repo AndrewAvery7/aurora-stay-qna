@@ -5,6 +5,7 @@ import json
 from flask import Flask, jsonify, request
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
+from openai import OpenAIError
 from werkzeug.exceptions import HTTPException
 
 from rag_utils import rag, retrieve
@@ -40,9 +41,9 @@ print(f"Vectors stored: {vectorstore.index.ntotal}")
 
 
 def index_fingerprint() -> str:
-    """Short hash of the index files and settings, used to prove which version is running."""
+    """Short hash of the index, the settings and the code, used to prove which version is running."""
     digest = hashlib.sha256()
-    for path in (f"{VECTORSTORE_PATH}/index.faiss", f"{VECTORSTORE_PATH}/index.pkl", "rag_config.json"):
+    for path in (f"{VECTORSTORE_PATH}/index.faiss", f"{VECTORSTORE_PATH}/index.pkl", "rag_config.json", "rag_utils.py", "app.py"):
         with open(path, "rb") as f:
             digest.update(f.read())
     return digest.hexdigest()[:12]
@@ -116,11 +117,13 @@ def handle_unexpected_error(error):
 
 
 def run_rag(params: dict):
-    """Run the pipeline; return (answer, chunks), or None when the LLM call fails."""
+    """Run the pipeline; return (answer, chunks), or None when the LLM call fails.
+
+    Only errors of the LLM service are caught here. A fault in retrieval goes to the general handler (500)."""
     try:
         return rag(**params, vectorstore=vectorstore)
-    except Exception as error:   # the LLM service failed (key, quota, network): log the type only, never the key
-        rag_api.logger.error("RAG call failed: %s", type(error).__name__)
+    except OpenAIError as error:   # key, quota, timeout or network: log the type only, never the key
+        rag_api.logger.error("LLM call failed: %s", type(error).__name__)
         return None
 
 
@@ -138,7 +141,7 @@ def home():
 
 @rag_api.get("/health")
 def health():
-    """Status, number of vectors, active default settings and index fingerprint."""
+    """Status, number of vectors, active default settings and version fingerprint."""
     return jsonify({
         "status": "ok",
         "vectors": vectorstore.index.ntotal,

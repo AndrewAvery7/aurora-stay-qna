@@ -11,6 +11,10 @@ Browser -> Streamlit UI (port 8501) -> Flask API (port 7860) -> FAISS index + Op
 | `backend/` | `app.py` (Flask API), `rag_utils.py` (retrieve, generate, rag), `rag_config.json` (selected settings), `faiss_index/` (`index.faiss`, `index.pkl`), `requirements.txt`, `Dockerfile` |
 | `frontend/` | `app.py` (Streamlit UI), `requirements.txt`, `Dockerfile` |
 
+The index was built and evaluated in the project notebook from four sample policy PDFs. The PDFs and the indexing code are not in this repository; `index.pkl` contains the text of the policy sections.
+
+Questions and the retrieved policy text are sent to OpenAI to write the answer. Do not enter guest data.
+
 ## Run it in GitHub Codespaces
 
 1. Add two Codespaces secrets for this repository: `OPENAI_API_KEY` and `OPENAI_API_BASE`. Never commit keys.
@@ -35,7 +39,7 @@ Browser -> Streamlit UI (port 8501) -> Flask API (port 7860) -> FAISS index + Op
 | Method and path | Request body | Response |
 |---|---|---|
 | `GET /` | none | welcome text |
-| `GET /health` | none | status, vector count, settings, index fingerprint |
+| `GET /health` | none | status, vector count, settings, version fingerprint |
 | `POST /v1/relevant_chunks` | `query`, optional `k` | `query`, `k`, `relevant_chunks` |
 | `POST /v1/answer` | `query`, optional `k`, `model_name`, `temperature`, `top_p`, `max_tokens` | `answer` |
 | `POST /v1/answer_with_relevant_chunks` | same as `/v1/answer` | the settings used, `relevant_chunks`, `answer` |

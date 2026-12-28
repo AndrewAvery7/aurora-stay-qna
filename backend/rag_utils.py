@@ -64,8 +64,8 @@ def rag(
         max_tokens=max_tokens,
         openai_api_key=os.getenv("OPENAI_API_KEY"),
         openai_api_base=os.getenv("OPENAI_API_BASE"),
-        timeout=60,
-        max_retries=3,
+        timeout=35,       # seconds per attempt; three attempts stay below the 120 seconds the interface waits
+        max_retries=2,
     )
     retrieved_chunks = retrieve(query=query, k=k, vectorstore=vectorstore)
     answer = generate(query=query, retrieved_chunks=retrieved_chunks, model=model)

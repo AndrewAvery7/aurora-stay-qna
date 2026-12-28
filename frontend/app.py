@@ -60,7 +60,8 @@ with st.sidebar:
 # Main area
 # ---------------------------------------------------------
 st.title("🏨 Aurora Stays")
-st.write("Ask a question about AuroraStay policies. For staff use only: check the sources before you answer a guest.")
+st.write("Ask a question about AuroraStay policies. For staff use only: check the sources before you answer a guest. "
+         "Do not enter guest names, card numbers or other personal data.")
 
 if not backend_ready:
     st.error("The policy service is not reachable. Please make sure the backend is running, then reload this page.")

@@ -26,5 +26,5 @@ COPY . .
 EXPOSE 7860
 
 # Gunicorn: one worker, because each worker holds its own copy of the embedding model; four threads, so that
-# one slow or idle connection does not block other users; 120-second timeout for slow LLM calls
+# one slow or idle connection does not block other users; a worker that stops responding for 120 seconds is restarted
 CMD ["gunicorn", "-w", "1", "--threads", "4", "--timeout", "120", "--access-logfile", "-", "-b", "0.0.0.0:7860", "app:rag_api"]
