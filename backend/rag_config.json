@@ -1,5 +1,6 @@
 {
-  "embed_model": "HarishMaths/Hotel-Policy-Embedding",
+  "embed_model": "BAAI/bge-base-en-v1.5",
+  "embed_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
   "max_seq_length": 512,
   "k": 5,
   "model_name": "gpt-4o-mini",
